@@ -1,7 +1,7 @@
 [package]
 name = "turso-sdk-kit-azul"
-description = "Azul fork of turso_sdk_kit 0.7.2: the io_uring and win_iocp backends are opt-in features instead of forced on. Low-level C ABI for building Turso language bindings; Rust applications use `turso-azul`."
-version.workspace = true
+description = "Azul fork of turso_sdk_kit 0.7.2: the io_uring and win_iocp backends are opt-in features instead of forced on. Low-level C ABI for building Turso language bindings, exported only with the `c-abi` feature; Rust applications use `turso-azul`."
+version = "0.7.3"
 authors.workspace = true
 edition.workspace = true
 license.workspace = true
@@ -20,6 +20,11 @@ fts = ["turso_core/fts"]
 # without the matching feature is a runtime error naming the feature.
 io_uring = ["turso_core/io_uring"]
 experimental_win_iocp = ["turso_core/experimental_win_iocp"]
+# The C API (`turso_*`, capi.rs) with unmangled names, off by default. A crate that is only a Rust dependency must not define
+# C symbols: a program that links two copies of it (a static library built with it, and an application that depends on it
+# again) gets one duplicate symbol per function from the linker. Turn it on to build this crate as a C library (the
+# `cdylib` and `staticlib` crate types below); the Rust API (`rsapi`) is the same either way.
+c-abi = []
 
 [lib]
 doc = false

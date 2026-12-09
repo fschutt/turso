@@ -1,7 +1,7 @@
 [package]
 name = "turso-sync-sdk-kit-azul"
-description = "Azul fork of turso_sync_sdk_kit 0.7.2, depending on turso-sdk-kit-azul (io_uring opt-in). Low-level C ABI for Turso Cloud sync; Rust applications use `turso-azul`."
-version.workspace = true
+description = "Azul fork of turso_sync_sdk_kit 0.7.2, depending on turso-sdk-kit-azul (io_uring opt-in). Low-level C ABI for Turso Cloud sync, exported only with the `c-abi` feature; Rust applications use `turso-azul`."
+version = "0.7.3"
 authors.workspace = true
 edition.workspace = true
 license.workspace = true
@@ -9,6 +9,8 @@ repository = "https://github.com/fschutt/turso"
 
 [features]
 pure-rust-crypto = ["turso_core/pure-rust-crypto", "turso_sdk_kit/pure-rust-crypto"]
+# The C API with unmangled names, off by default (see turso-sdk-kit-azul: two copies of this crate in one link collide on it).
+c-abi = ["turso_sdk_kit/c-abi"]
 
 [lib]
 name = "turso_sync_sdk_kit"

@@ -1171,13 +1171,13 @@ dependencies = [
  "tokio",
  "tracing",
  "tracing-subscriber",
- "turso",
+ "turso-azul",
  "turso-dbhash",
+ "turso-sdk-kit-azul",
  "turso_core",
  "turso_ext",
  "turso_macros",
  "turso_parser",
- "turso_sdk_kit",
  "twox-hash",
  "zerocopy 0.8.26",
 ]
@@ -1836,7 +1836,7 @@ dependencies = [
  "rand 0.9.4",
  "tokio",
  "tracing-subscriber",
- "turso",
+ "turso-azul",
 ]
 
 [[package]]
@@ -3577,7 +3577,7 @@ dependencies = [
  "tokio",
  "tracing",
  "tracing-subscriber",
- "turso",
+ "turso-azul",
  "turso_parser",
 ]
 
@@ -4418,8 +4418,8 @@ dependencies = [
  "anyhow",
  "pyo3",
  "pyo3-build-config",
- "turso_sdk_kit",
- "turso_sync_sdk_kit",
+ "turso-sdk-kit-azul",
+ "turso-sync-sdk-kit-azul",
  "version_check",
 ]
 
@@ -4488,7 +4488,7 @@ dependencies = [
  "criterion",
  "rusqlite",
  "tokio",
- "turso",
+ "turso-azul",
  "turso_macros",
 ]
 
@@ -6096,7 +6096,7 @@ dependencies = [
  "tempfile",
  "thiserror 2.0.16",
  "tokio",
- "turso",
+ "turso-azul",
  "turso_parser",
 ]
 
@@ -6569,8 +6569,8 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "e421abadd41a4225275504ea4d6566923418b7f05506fbc9c0fe86ba7396114b"
 
 [[package]]
-name = "turso"
-version = "0.7.2"
+name = "turso-azul"
+version = "0.7.3"
 dependencies = [
  "anyhow",
  "bytes",
@@ -6588,9 +6588,9 @@ dependencies = [
  "tokio",
  "tracing",
  "tracing-subscriber",
+ "turso-sdk-kit-azul",
+ "turso-sync-sdk-kit-azul",
  "turso_core",
- "turso_sdk_kit",
- "turso_sync_sdk_kit",
 ]
 
 [[package]]
@@ -6611,6 +6611,39 @@ dependencies = [
  "jni",
  "thiserror 2.0.16",
  "turso_core",
+]
+
+[[package]]
+name = "turso-sdk-kit-azul"
+version = "0.7.3"
+dependencies = [
+ "bindgen",
+ "env_logger",
+ "parking_lot",
+ "tempfile",
+ "tracing",
+ "tracing-appender",
+ "tracing-subscriber",
+ "turso_core",
+ "turso_ext",
+ "turso_sdk_kit_macros",
+]
+
+[[package]]
+name = "turso-sync-sdk-kit-azul"
+version = "0.7.3"
+dependencies = [
+ "bindgen",
+ "env_logger",
+ "genawaiter",
+ "parking_lot",
+ "tracing",
+ "tracing-appender",
+ "tracing-subscriber",
+ "turso-sdk-kit-azul",
+ "turso_core",
+ "turso_sdk_kit_macros",
+ "turso_sync_engine",
 ]
 
 [[package]]
@@ -6802,22 +6835,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "turso_sdk_kit"
-version = "0.7.2"
-dependencies = [
- "bindgen",
- "env_logger",
- "parking_lot",
- "tempfile",
- "tracing",
- "tracing-appender",
- "tracing-subscriber",
- "turso_core",
- "turso_ext",
- "turso_sdk_kit_macros",
-]
-
-[[package]]
 name = "turso_sdk_kit_macros"
 version = "0.7.2"
 dependencies = [
@@ -6856,7 +6873,7 @@ dependencies = [
  "tokio",
  "tracing-appender",
  "tracing-subscriber",
- "turso",
+ "turso-azul",
  "turso_core",
  "turso_macros",
 ]
@@ -6901,23 +6918,6 @@ dependencies = [
  "tracing-subscriber",
  "turso_core",
  "turso_node",
- "turso_sync_engine",
-]
-
-[[package]]
-name = "turso_sync_sdk_kit"
-version = "0.7.2"
-dependencies = [
- "bindgen",
- "env_logger",
- "genawaiter",
- "parking_lot",
- "tracing",
- "tracing-appender",
- "tracing-subscriber",
- "turso_core",
- "turso_sdk_kit",
- "turso_sdk_kit_macros",
  "turso_sync_engine",
 ]
 
@@ -7781,7 +7781,7 @@ dependencies = [
  "futures",
  "tokio",
  "tracing-subscriber",
- "turso",
+ "turso-azul",
 ]
 
 [[package]]
