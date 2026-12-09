@@ -1,11 +1,14 @@
 [package]
-name = "turso_sync_engine"
-description = "Turso sync engine"
-version.workspace = true
+name = "turso-sync-engine-azul"
+description = "Azul fork of turso_sync_engine 0.7.2, built against turso-core-azul."
+version = "0.7.4"
 authors.workspace = true
 edition.workspace = true
 license.workspace = true
 repository.workspace = true
+
+[lib]
+name = "turso_sync_engine"
 
 [dependencies]
 turso_core = { workspace = true, features = ["conn_raw_api"] }

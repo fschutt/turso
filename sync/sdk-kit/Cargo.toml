@@ -1,7 +1,7 @@
 [package]
 name = "turso-sync-sdk-kit-azul"
 description = "Azul fork of turso_sync_sdk_kit 0.7.2, depending on turso-sdk-kit-azul (io_uring opt-in). Low-level C ABI for Turso Cloud sync, exported only with the `c-abi` feature; Rust applications use `turso-azul`."
-version = "0.7.3"
+version = "0.7.4"
 authors.workspace = true
 edition.workspace = true
 license.workspace = true

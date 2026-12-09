@@ -92,17 +92,17 @@ license = "MIT"
 repository = "https://github.com/tursodatabase/turso"
 
 [workspace.dependencies]
-turso = { path = "bindings/rust", version = "0.7.3", package = "turso-azul" }
+turso = { path = "bindings/rust", version = "0.7.4", package = "turso-azul" }
 turso_node = { path = "bindings/javascript", version = "0.7.2" }
-turso_sdk_kit = { path = "sdk-kit", version = "0.7.3", package = "turso-sdk-kit-azul" }
+turso_sdk_kit = { path = "sdk-kit", version = "0.7.4", package = "turso-sdk-kit-azul" }
 turso_sdk_kit_macros = { path = "sdk-kit-macros", version = "0.7.2" }
-turso_sync_sdk_kit = { path = "sync/sdk-kit", version = "0.7.3", package = "turso-sync-sdk-kit-azul" }
+turso_sync_sdk_kit = { path = "sync/sdk-kit", version = "0.7.4", package = "turso-sync-sdk-kit-azul" }
 limbo_completion = { path = "extensions/completion", version = "0.7.2" }
-turso_core = { path = "core", version = "0.7.2" }
-turso_sync_engine = { path = "sync/engine", version = "0.7.2" }
-turso_ext = { path = "extensions/core", version = "0.7.2" }
-turso_macros = { path = "macros", version = "0.7.2" }
-turso_parser = { path = "sqlite/parser", version = "0.7.2" }
+turso_core = { path = "core", version = "0.7.4", package = "turso-core-azul" }
+turso_sync_engine = { path = "sync/engine", version = "0.7.4", package = "turso-sync-engine-azul" }
+turso_ext = { path = "extensions/core", version = "0.7.4", package = "turso-ext-azul" }
+turso_macros = { path = "macros", version = "0.7.4", package = "turso-macros-azul" }
+turso_parser = { path = "sqlite/parser", version = "0.7.4", package = "turso-parser-azul" }
 sql_generation = { path = "sql_generation" }
 turso-dbhash = { path = "tools/dbhash" }
 strum = { version = "0.26", features = ["derive"] }

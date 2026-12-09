@@ -22,6 +22,7 @@ fn argument_name(ast: &ItemFn, index: usize, fallback: &str) -> Ident {
 }
 
 pub fn scalar(attr: TokenStream, input: TokenStream) -> TokenStream {
+    let export = super::export_symbols();
     let ast = parse_macro_input!(input as ItemFn);
     let fn_name = &ast.sig.ident;
     let scalar_info = parse_macro_input!(attr as ScalarInfo);
@@ -50,7 +51,7 @@ pub fn scalar(attr: TokenStream, input: TokenStream) -> TokenStream {
     };
 
     let expanded = quote! {
-        #[no_mangle]
+        #export
         pub unsafe extern "C" fn #register_fn_name(
             api: *const ::turso_ext::ExtensionApi
         ) -> ::turso_ext::ResultCode {
@@ -75,7 +76,7 @@ pub fn scalar(attr: TokenStream, input: TokenStream) -> TokenStream {
             ::turso_ext::ResultCode::OK
         }
 
-        #[no_mangle]
+        #export
         pub unsafe extern "C" fn #fn_name(
             _context: usize,
             argc: i32,
@@ -107,6 +108,7 @@ pub fn scalar(attr: TokenStream, input: TokenStream) -> TokenStream {
 /// as the context destructor so the engine frees the state exactly once when the
 /// function is unregistered or the owning connection is dropped.
 pub fn derive_scalar(input: TokenStream) -> TokenStream {
+    let export = super::export_symbols();
     let ast = parse_macro_input!(input as DeriveInput);
     let struct_name = &ast.ident;
 
@@ -115,7 +117,7 @@ pub fn derive_scalar(input: TokenStream) -> TokenStream {
     let register_fn_name = format_ident!("register_{}", struct_name);
 
     let expanded = quote! {
-        #[no_mangle]
+        #export
         pub unsafe extern "C" fn #call_fn_name(
             context: usize,
             argc: i32,
@@ -134,7 +136,7 @@ pub fn derive_scalar(input: TokenStream) -> TokenStream {
             <#struct_name as ::turso_ext::ScalarFunc>::call(state, args)
         }
 
-        #[no_mangle]
+        #export
         pub unsafe extern "C" fn #drop_fn_name(context: usize) {
             if context != 0 {
                 drop(unsafe {
@@ -145,7 +147,7 @@ pub fn derive_scalar(input: TokenStream) -> TokenStream {
             }
         }
 
-        #[no_mangle]
+        #export
         pub unsafe extern "C" fn #register_fn_name(
             api: *const ::turso_ext::ExtensionApi
         ) -> ::turso_ext::ResultCode {

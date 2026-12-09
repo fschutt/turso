@@ -1,13 +1,13 @@
 # Copyright 2023-2025 the Turso authors. All rights reserved. MIT license.
 
 [package]
-name = "turso_core"
-version.workspace = true
+name = "turso-core-azul"
+version = "0.7.4"
 authors.workspace = true
 edition.workspace = true
 license.workspace = true
 repository.workspace = true
-description = "The Turso database library"
+description = "Azul fork of turso_core 0.7.2, built against turso-macros-azul, turso-ext-azul and turso-parser-azul: the extensions compiled into the engine define no unmangled C symbols, so two copies of it link into one program."
 
 [lints]
 workspace = true

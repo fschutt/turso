@@ -1,18 +1,21 @@
 # Copyright 2024 the Limbo authors. All rights reserved. MIT license.
 
 [package]
-name = "turso_macros"
-version.workspace = true
+name = "turso-macros-azul"
+version = "0.7.4"
 authors.workspace = true
 edition.workspace = true
 license.workspace = true
 repository.workspace = true
-description = "The Limbo database library"
+description = "Azul fork of turso_macros 0.7.2: the extension derives generate no unmangled C symbols unless the feature `export-symbols` is on, so two copies of a crate that compiles an extension into itself link into one program."
 
 [lib]
 proc-macro = true
+name = "turso_macros"
 
 [features]
+# `#[no_mangle]` on the helper functions of the extension derives (AggregateDerive, VTabModule, VfsDerive, `scalar`): off by default.
+export-symbols = []
 
 [dependencies]
 quote = "1.0.38"

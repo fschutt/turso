@@ -15,6 +15,20 @@ pub use scalars::{derive_scalar, scalar};
 pub use vfs_derive::derive_vfs_module;
 pub use vtab_derive::derive_vtab_module;
 
+/// `#[no_mangle]` for the helper functions the extension derives generate (`<Name>_step`, `<Name>_open`, `<Name>_call`, ...), or
+/// nothing. Nothing is the default. The engine reaches them through the function pointers an extension hands over in
+/// `register_extension`, never by symbol name, and a crate that compiles an extension into itself (turso_core does, for
+/// percentile, the time and vector functions) must not define C symbols: a program that links two copies of it, a static
+/// library and an application that both depend on it, gets one duplicate symbol per function from the linker. The feature
+/// `export-symbols` brings the unmangled names back for a crate that is built as an extension library.
+pub(crate) fn export_symbols() -> proc_macro2::TokenStream {
+    if cfg!(feature = "export-symbols") {
+        quote::quote!(#[no_mangle])
+    } else {
+        proc_macro2::TokenStream::new()
+    }
+}
+
 pub fn register_extension(input: TokenStream) -> TokenStream {
     let input_ast = parse_macro_input!(input as RegisterExtensionInput);
     let RegisterExtensionInput {

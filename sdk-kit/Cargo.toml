@@ -1,7 +1,7 @@
 [package]
 name = "turso-sdk-kit-azul"
 description = "Azul fork of turso_sdk_kit 0.7.2: the io_uring and win_iocp backends are opt-in features instead of forced on. Low-level C ABI for building Turso language bindings, exported only with the `c-abi` feature; Rust applications use `turso-azul`."
-version = "0.7.3"
+version = "0.7.4"
 authors.workspace = true
 edition.workspace = true
 license.workspace = true

@@ -1172,12 +1172,12 @@ dependencies = [
  "tracing",
  "tracing-subscriber",
  "turso-azul",
+ "turso-core-azul",
  "turso-dbhash",
+ "turso-ext-azul",
+ "turso-macros-azul",
+ "turso-parser-azul",
  "turso-sdk-kit-azul",
- "turso_core",
- "turso_ext",
- "turso_macros",
- "turso_parser",
  "twox-hash",
  "zerocopy 0.8.26",
 ]
@@ -1647,7 +1647,7 @@ dependencies = [
  "sql_gen_prop",
  "tracing",
  "tracing-subscriber",
- "turso_core",
+ "turso-core-azul",
 ]
 
 [[package]]
@@ -3270,7 +3270,7 @@ name = "limbo_completion"
 version = "0.7.2"
 dependencies = [
  "mimalloc",
- "turso_ext",
+ "turso-ext-azul",
 ]
 
 [[package]]
@@ -3282,7 +3282,7 @@ dependencies = [
  "md5",
  "mimalloc",
  "ring",
- "turso_ext",
+ "turso-ext-azul",
  "urlencoding",
 ]
 
@@ -3293,7 +3293,7 @@ dependencies = [
  "csv",
  "mimalloc",
  "tempfile",
- "turso_ext",
+ "turso-ext-azul",
 ]
 
 [[package]]
@@ -3301,7 +3301,7 @@ name = "limbo_fuzzy"
 version = "0.7.2"
 dependencies = [
  "mimalloc",
- "turso_ext",
+ "turso-ext-azul",
 ]
 
 [[package]]
@@ -3310,7 +3310,7 @@ version = "0.7.2"
 dependencies = [
  "ipnetwork",
  "mimalloc",
- "turso_ext",
+ "turso-ext-azul",
 ]
 
 [[package]]
@@ -3319,7 +3319,7 @@ version = "0.7.2"
 dependencies = [
  "mimalloc",
  "regex",
- "turso_ext",
+ "turso-ext-azul",
 ]
 
 [[package]]
@@ -3356,9 +3356,9 @@ dependencies = [
  "tempfile",
  "tracing",
  "tracing-subscriber",
- "turso_core",
- "turso_macros",
- "turso_parser",
+ "turso-core-azul",
+ "turso-macros-azul",
+ "turso-parser-azul",
 ]
 
 [[package]]
@@ -3578,7 +3578,7 @@ dependencies = [
  "tracing",
  "tracing-subscriber",
  "turso-azul",
- "turso_parser",
+ "turso-parser-azul",
 ]
 
 [[package]]
@@ -3589,7 +3589,7 @@ dependencies = [
  "criterion",
  "memory-benchmark",
  "tokio",
- "turso_macros",
+ "turso-macros-azul",
 ]
 
 [[package]]
@@ -4489,7 +4489,7 @@ dependencies = [
  "rusqlite",
  "tokio",
  "turso-azul",
- "turso_macros",
+ "turso-macros-azul",
 ]
 
 [[package]]
@@ -5627,8 +5627,8 @@ dependencies = [
  "serde",
  "strum",
  "tracing",
- "turso_core",
- "turso_parser",
+ "turso-core-azul",
+ "turso-parser-azul",
 ]
 
 [[package]]
@@ -6097,7 +6097,7 @@ dependencies = [
  "thiserror 2.0.16",
  "tokio",
  "turso-azul",
- "turso_parser",
+ "turso-parser-azul",
 ]
 
 [[package]]
@@ -6570,7 +6570,7 @@ checksum = "e421abadd41a4225275504ea4d6566923418b7f05506fbc9c0fe86ba7396114b"
 
 [[package]]
 name = "turso-azul"
-version = "0.7.3"
+version = "0.7.4"
 dependencies = [
  "anyhow",
  "bytes",
@@ -6588,109 +6588,14 @@ dependencies = [
  "tokio",
  "tracing",
  "tracing-subscriber",
+ "turso-core-azul",
  "turso-sdk-kit-azul",
  "turso-sync-sdk-kit-azul",
- "turso_core",
 ]
 
 [[package]]
-name = "turso-dbhash"
-version = "0.7.2"
-dependencies = [
- "clap",
- "hex",
- "sha1",
- "tempfile",
- "turso_core",
-]
-
-[[package]]
-name = "turso-java"
-version = "0.7.2"
-dependencies = [
- "jni",
- "thiserror 2.0.16",
- "turso_core",
-]
-
-[[package]]
-name = "turso-sdk-kit-azul"
-version = "0.7.3"
-dependencies = [
- "bindgen",
- "env_logger",
- "parking_lot",
- "tempfile",
- "tracing",
- "tracing-appender",
- "tracing-subscriber",
- "turso_core",
- "turso_ext",
- "turso_sdk_kit_macros",
-]
-
-[[package]]
-name = "turso-sync-sdk-kit-azul"
-version = "0.7.3"
-dependencies = [
- "bindgen",
- "env_logger",
- "genawaiter",
- "parking_lot",
- "tracing",
- "tracing-appender",
- "tracing-subscriber",
- "turso-sdk-kit-azul",
- "turso_core",
- "turso_sdk_kit_macros",
- "turso_sync_engine",
-]
-
-[[package]]
-name = "turso_cli"
-version = "0.7.2"
-dependencies = [
- "anyhow",
- "bytes",
- "cfg-if",
- "clap",
- "clap_complete",
- "comfy-table",
- "crc32c",
- "csv",
- "ctrlc",
- "dirs 5.0.1",
- "env_logger",
- "include_dir",
- "itertools 0.14.0",
- "libc",
- "limbo_completion",
- "miette",
- "mimalloc",
- "nu-ansi-term",
- "prost 0.14.1",
- "rand 0.8.6",
- "roaring",
- "rustyline",
- "schemars 0.8.22",
- "serde",
- "serde_json",
- "shlex",
- "syntect",
- "termimad",
- "toml",
- "toml_edit 0.22.26",
- "tracing",
- "tracing-appender",
- "tracing-subscriber",
- "turso_core",
- "turso_sync_engine",
- "validator",
-]
-
-[[package]]
-name = "turso_core"
-version = "0.7.2"
+name = "turso-core-azul"
+version = "0.7.4"
 dependencies = [
  "aegis",
  "aes",
@@ -6764,9 +6669,9 @@ dependencies = [
  "thiserror 2.0.16",
  "tracing",
  "tracing-subscriber",
- "turso_ext",
- "turso_macros",
- "turso_parser",
+ "turso-ext-azul",
+ "turso-macros-azul",
+ "turso-parser-azul",
  "twox-hash",
  "uncased",
  "uuid",
@@ -6774,28 +6679,37 @@ dependencies = [
 ]
 
 [[package]]
-name = "turso_ext"
+name = "turso-dbhash"
 version = "0.7.2"
+dependencies = [
+ "clap",
+ "hex",
+ "sha1",
+ "tempfile",
+ "turso-core-azul",
+]
+
+[[package]]
+name = "turso-ext-azul"
+version = "0.7.4"
 dependencies = [
  "chrono",
  "getrandom 0.4.2",
- "turso_macros",
+ "turso-macros-azul",
 ]
 
 [[package]]
-name = "turso_ext_tests"
+name = "turso-java"
 version = "0.7.2"
 dependencies = [
- "env_logger",
- "lazy_static",
- "log",
- "mimalloc",
- "turso_ext",
+ "jni",
+ "thiserror 2.0.16",
+ "turso-core-azul",
 ]
 
 [[package]]
-name = "turso_macros"
-version = "0.7.2"
+name = "turso-macros-azul"
+version = "0.7.4"
 dependencies = [
  "proc-macro2",
  "quote",
@@ -6803,22 +6717,8 @@ dependencies = [
 ]
 
 [[package]]
-name = "turso_node"
-version = "0.7.2"
-dependencies = [
- "chrono",
- "napi",
- "napi-build",
- "napi-derive",
- "tracing",
- "tracing-subscriber",
- "turso_core",
- "turso_parser",
-]
-
-[[package]]
-name = "turso_parser"
-version = "0.7.2"
+name = "turso-parser-azul"
+version = "0.7.4"
 dependencies = [
  "bitflags 2.9.4",
  "codspeed-criterion-compat",
@@ -6831,7 +6731,135 @@ dependencies = [
  "strum",
  "strum_macros",
  "thiserror 2.0.16",
- "turso_macros",
+ "turso-macros-azul",
+]
+
+[[package]]
+name = "turso-sdk-kit-azul"
+version = "0.7.4"
+dependencies = [
+ "bindgen",
+ "env_logger",
+ "parking_lot",
+ "tempfile",
+ "tracing",
+ "tracing-appender",
+ "tracing-subscriber",
+ "turso-core-azul",
+ "turso-ext-azul",
+ "turso_sdk_kit_macros",
+]
+
+[[package]]
+name = "turso-sync-engine-azul"
+version = "0.7.4"
+dependencies = [
+ "base64 0.22.1",
+ "bytes",
+ "crc32c",
+ "ctor 0.4.2",
+ "futures",
+ "genawaiter",
+ "http",
+ "libc",
+ "prost 0.14.1",
+ "rand 0.9.4",
+ "rand_chacha 0.9.0",
+ "roaring",
+ "serde",
+ "serde_json",
+ "tempfile",
+ "thiserror 2.0.16",
+ "tokio",
+ "tracing",
+ "tracing-subscriber",
+ "turso-core-azul",
+ "turso-parser-azul",
+ "uuid",
+]
+
+[[package]]
+name = "turso-sync-sdk-kit-azul"
+version = "0.7.4"
+dependencies = [
+ "bindgen",
+ "env_logger",
+ "genawaiter",
+ "parking_lot",
+ "tracing",
+ "tracing-appender",
+ "tracing-subscriber",
+ "turso-core-azul",
+ "turso-sdk-kit-azul",
+ "turso-sync-engine-azul",
+ "turso_sdk_kit_macros",
+]
+
+[[package]]
+name = "turso_cli"
+version = "0.7.2"
+dependencies = [
+ "anyhow",
+ "bytes",
+ "cfg-if",
+ "clap",
+ "clap_complete",
+ "comfy-table",
+ "crc32c",
+ "csv",
+ "ctrlc",
+ "dirs 5.0.1",
+ "env_logger",
+ "include_dir",
+ "itertools 0.14.0",
+ "libc",
+ "limbo_completion",
+ "miette",
+ "mimalloc",
+ "nu-ansi-term",
+ "prost 0.14.1",
+ "rand 0.8.6",
+ "roaring",
+ "rustyline",
+ "schemars 0.8.22",
+ "serde",
+ "serde_json",
+ "shlex",
+ "syntect",
+ "termimad",
+ "toml",
+ "toml_edit 0.22.26",
+ "tracing",
+ "tracing-appender",
+ "tracing-subscriber",
+ "turso-core-azul",
+ "turso-sync-engine-azul",
+ "validator",
+]
+
+[[package]]
+name = "turso_ext_tests"
+version = "0.7.2"
+dependencies = [
+ "env_logger",
+ "lazy_static",
+ "log",
+ "mimalloc",
+ "turso-ext-azul",
+]
+
+[[package]]
+name = "turso_node"
+version = "0.7.2"
+dependencies = [
+ "chrono",
+ "napi",
+ "napi-build",
+ "napi-derive",
+ "tracing",
+ "tracing-subscriber",
+ "turso-core-azul",
+ "turso-parser-azul",
 ]
 
 [[package]]
@@ -6853,8 +6881,8 @@ dependencies = [
  "tracing",
  "tracing-appender",
  "tracing-subscriber",
- "turso_core",
- "turso_ext",
+ "turso-core-azul",
+ "turso-ext-azul",
 ]
 
 [[package]]
@@ -6874,36 +6902,8 @@ dependencies = [
  "tracing-appender",
  "tracing-subscriber",
  "turso-azul",
- "turso_core",
- "turso_macros",
-]
-
-[[package]]
-name = "turso_sync_engine"
-version = "0.7.2"
-dependencies = [
- "base64 0.22.1",
- "bytes",
- "crc32c",
- "ctor 0.4.2",
- "futures",
- "genawaiter",
- "http",
- "libc",
- "prost 0.14.1",
- "rand 0.9.4",
- "rand_chacha 0.9.0",
- "roaring",
- "serde",
- "serde_json",
- "tempfile",
- "thiserror 2.0.16",
- "tokio",
- "tracing",
- "tracing-subscriber",
- "turso_core",
- "turso_parser",
- "uuid",
+ "turso-core-azul",
+ "turso-macros-azul",
 ]
 
 [[package]]
@@ -6916,9 +6916,9 @@ dependencies = [
  "napi-derive",
  "tracing",
  "tracing-subscriber",
- "turso_core",
+ "turso-core-azul",
+ "turso-sync-engine-azul",
  "turso_node",
- "turso_sync_engine",
 ]
 
 [[package]]
@@ -6936,8 +6936,8 @@ dependencies = [
  "sql_generation",
  "tracing",
  "tracing-subscriber",
- "turso_core",
- "turso_parser",
+ "turso-core-azul",
+ "turso-parser-azul",
  "twox-hash",
 ]
 
